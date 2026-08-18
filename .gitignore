@@ -42,3 +42,6 @@ yarn-error.*
 
 # local env
 .env
+
+# local test harness
+.harness/

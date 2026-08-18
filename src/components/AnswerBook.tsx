@@ -44,6 +44,7 @@ export function AnswerBook({ onReveal }: AnswerBookProps) {
   );
 
   const coverStyle = {
+    pointerEvents: answer === null ? ("auto" as const) : ("none" as const),
     opacity: cover.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
     transform: [
       { translateY: cover.interpolate({ inputRange: [0, 1], outputRange: [0, -220] }) },
@@ -53,10 +54,13 @@ export function AnswerBook({ onReveal }: AnswerBookProps) {
 
   return (
     <View className="items-center">
-      <View className="h-[380px] w-full max-w-[320px] justify-center" {...pan.panHandlers}>
+      <View
+        className="h-[380px] w-full max-w-[320px] select-none justify-center"
+        {...pan.panHandlers}
+      >
         <View className="h-full w-full items-center justify-center rounded-3xl bg-parchment px-8 py-10">
           {answer === null ? (
-            <Text className="text-center text-base text-ink-soft">
+            <Text selectable={false} className="text-center text-base text-ink-soft">
               Swipe the book upwards to open it.
             </Text>
           ) : (
@@ -70,11 +74,16 @@ export function AnswerBook({ onReveal }: AnswerBookProps) {
         <Animated.View
           className="absolute inset-0 items-center justify-center rounded-3xl border border-gold bg-ink-soft"
           style={coverStyle}
-          pointerEvents={answer === null ? "auto" : "none"}
         >
-          <Text className="text-4xl tracking-[8px] text-gold">AKASHI</Text>
-          <Text className="mt-3 text-sm text-mist">The book of answers</Text>
-          <Text className="mt-10 text-xs text-mist">swipe up</Text>
+          <Text selectable={false} className="text-4xl tracking-[8px] text-gold">
+            AKASHI
+          </Text>
+          <Text selectable={false} className="mt-3 text-sm text-mist">
+            The book of answers
+          </Text>
+          <Text selectable={false} className="mt-10 text-xs text-mist">
+            swipe up
+          </Text>
         </Animated.View>
       </View>
 
