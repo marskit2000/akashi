@@ -1,0 +1,25 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+@import "tailwindcss/utilities.css";
+
+@import "nativewind/theme";
+
+@theme {
+  --color-ink: #0b0a1a;
+  --color-ink-soft: #1a1830;
+  --color-parchment: #f6efdf;
+  --color-gold: #d8b25f;
+  --color-mist: #a7a3c4;
+}
+
+@utility screen-akashi {
+  flex: 1;
+  background-color: var(--color-ink);
+  padding-inline: 24px;
+}
+
+@utility card-akashi {
+  border-radius: 20px;
+  background-color: var(--color-ink-soft);
+  padding: 16px;
+}
